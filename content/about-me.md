@@ -36,7 +36,7 @@ schemaProfile: true
 ## Где меня найти
 
 - [Telegram-канал](https://t.me/+gLeURJwFz5Q4NTA6) — опыт, мысли и анонсы статей из блога
-- [Telegram-чат](https://t.me/+WkR_-AWNbXVjMWUy) — вопросы, замечания и просто поговорить
+- [Telegram-чат](https://t.me/+I_g6TaDqO7g1ZTUy) — вопросы, замечания и просто поговорить
 - [GitHub](https://github.com/jtprogru) — код и открытые проекты
 - [LinkedIn](https://www.linkedin.com/in/jtprogru)
 - [dev.to](https://dev.to/jtprogru)
