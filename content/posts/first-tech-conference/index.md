@@ -11,7 +11,7 @@ keywords:
   - DevOpsConf
 date: 2026-12-23T19:32:16+03:00
 lastmod: 2026-12-23T19:32:16+03:00
-draft: true
+draft: false
 tags:
   - meetup
   - soft skills
