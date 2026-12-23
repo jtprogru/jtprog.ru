@@ -18,9 +18,9 @@ tags:
   - personal experience
 categories: ["Opinions"]
 cover:
-  image: opinions.png
-  alt: opinions
-  caption: 'Illustrated by [Igan Pol](https://www.behance.net/iganpol)'
+  image: cover.png
+  alt: 'Участник конференции указывает на пустое место среди кнопок кофемашины и спрашивает «А какао где?». Девушка со стаканчиком поворачивается к нему.'
+  caption: 'Создал «Мишка на сервере» · AI-assisted'
   relative: false
 type: post
 slug: 'first-tech-conference'
