@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1050" height="480" viewBox="0 0 1050 480" role="img" aria-labelledby="title desc">
+  <title id="title">Итоги блога за 2026 год: на объяснение ушло 11 лет</title>
+  <desc id="desc">Между командой DISKPART&gt; clean из шпаргалки 2015 года и схемой секторов MBR и GPT из разбора 2026 года на шкале времени стоит вопрос: «А почему это работает?»</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#24273a"/><stop offset="1" stop-color="#1e2030"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" x="21" y="17" patternUnits="userSpaceOnUse">
+      <path d="M0 48V0H48" fill="none" stroke="#494d64" stroke-width="1"/>
+    </pattern>
+    <path id="radii" d="M0 -26V-68 M13 -22.5L34 -58.9 M22.5 -13L58.9 -34"/>
+    <path id="hook" d="M464 201C467 164 494 142 530 142C570 142 594 166 594 199C594 231 575 246 552 262C540 270 538 276 538 290H512C512 263 518 255 537 241C556 227 566 218 566 200C566 181 552 168 530 168C508 168 494 181 491 205Z"/>
+  </defs>
+  <rect width="1050" height="480" fill="url(#bg)"/>
+  <rect y="113" width="1050" height="288" fill="url(#grid)" opacity=".35"/>
+  <g font-family="'PT Sans', sans-serif" text-anchor="middle">
+    <text x="525" y="57" font-size="30" font-weight="700" fill="#cad3f5">Итоги блога за 2026 год: на объяснение ушло 11 лет</text>
+    <text x="525" y="89" font-size="18" fill="#a5adcb">22 поста за год. А кто первым начал разговор-то?</text>
+  </g>
+
+  <!-- Шпаргалка -->
+  <rect x="153" y="164" width="216" height="120" rx="10" fill="#1e2030" stroke="#494d64" stroke-width="2"/>
+  <path d="M154 195V174Q154 165 163 165H359Q368 165 368 174V195Z" fill="#363a4f"/>
+  <g fill="#a5adcb">
+    <circle cx="171" cy="180" r="3.5"/><circle cx="184" cy="180" r="3.5"/><circle cx="197" cy="180" r="3.5"/>
+    <path d="M339 189h15v-2h-15z"/>
+  </g>
+  <text x="261" y="239" dominant-baseline="central" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="19" fill="#a5adcb">DISKPART&gt; <tspan fill="#cad3f5">clean</tspan></text>
+
+  <!-- Первые два сектора GPT-диска вынесены из общей схемы. -->
+  <g transform="translate(752 224)">
+    <path d="M68 0A68 68 0 1 1 34 -58.89L13 -22.52A26 26 0 1 0 26 0Z" fill="#363a4f" stroke="#a5adcb" stroke-width="1.6"/>
+    <g fill="none" stroke="#1e2030" stroke-width="2">
+      <use xlink:href="#radii" transform="rotate(90)"/><use xlink:href="#radii" transform="rotate(180)"/><use xlink:href="#radii" transform="rotate(270)"/>
+      <path d="M0 -26V-68 M40 0A40 40 0 1 1 20 -34.64 M54 0A54 54 0 1 1 27 -46.77"/>
+    </g>
+    <circle r="15" fill="#494d64"/><circle r="6" fill="#1e2030"/>
+    <path d="M13 -22.52L34 -58.89A68 68 0 0 1 58.89 -34L22.52 -13A26 26 0 0 0 13 -22.52Z" transform="translate(6 -11)" fill="#cad3f5"/>
+    <path d="M22.52 -13L58.89 -34A68 68 0 0 1 68 0H26A26 26 0 0 0 22.52 -13Z" transform="translate(12 -4)" fill="#a5adcb"/>
+  </g>
+  <path d="M804 167L825 146H845 M829 203H836L848 215H855" stroke="#a5adcb" stroke-width="1.5" fill="none"/>
+  <g font-family="'JetBrains Mono', monospace" fill="#cad3f5" font-size="18">
+    <text x="851" y="152">MBR</text><text x="861" y="221">GPT</text>
+    <g font-size="13" fill="#a5adcb"><text x="851" y="171">LBA 0</text><text x="861" y="240">LBA 1</text></g>
+  </g>
+
+  <!-- 11 годовых интервалов. Точка вопросительного знака лежит на оси. -->
+  <g stroke="#a5adcb" stroke-width="2" fill="#1e2030">
+    <path d="M261 329H789 M309 323v12 M357 323v12 M405 323v12 M453 323v12 M501 323v12 M549 323v12 M597 323v12 M645 323v12 M693 323v12 M741 323v12"/>
+    <circle cx="261" cy="329" r="6"/><circle cx="789" cy="329" r="6"/>
+  </g>
+  <g fill="#0b7285"><use xlink:href="#hook" y="5"/><circle cx="525" cy="332" r="16"/></g>
+  <g fill="#7dc4e4"><use xlink:href="#hook"/><circle cx="525" cy="329" r="16"/></g>
+  <g text-anchor="middle" fill="#cad3f5">
+    <g font-family="'JetBrains Mono', monospace" font-size="23">
+      <text x="261" y="380">2015</text><text x="789" y="380">2026</text>
+    </g>
+    <text x="525" y="380" font-family="'PT Sans', sans-serif" font-size="23" font-weight="700">А почему это работает?</text>
+    <text x="525" y="458" font-family="'JetBrains Mono', monospace" font-size="13" fill="#a5adcb">Мишка на сервере · @jtprogru_channel</text>
+  </g>
+</svg>
