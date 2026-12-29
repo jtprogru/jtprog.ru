@@ -16,7 +16,7 @@ keywords:
   - модель зрелости
   - maturity model
 date: 2026-08-07T12:00:00+03:00
-lastmod: 2026-11-14
+lastmod: 2026-12-29T15:38:39+03:00
 draft: false
 tags:
   - SRE
@@ -35,7 +35,6 @@ type: post
 slug: 'digital-immune-system-maturity'
 canonicalURL: 'https://jtprog.ru/posts/digital-immune-system-maturity/'
 ShowToc: true
-TocOpen: false
 params:
   math: false
 ---

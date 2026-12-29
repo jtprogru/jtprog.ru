@@ -13,7 +13,7 @@ keywords:
   - архитектура
   - маркетплейс
 date: 2026-05-10T20:57:37+03:00
-lastmod: 2026-08-22T12:00:00+03:00
+lastmod: 2026-12-29T15:38:39+03:00
 draft: false
 tags:
   - SRE
@@ -31,7 +31,6 @@ type: post
 slug: 'slo-as-architecture-blueprint'
 canonicalURL: 'https://jtprog.ru/posts/slo-as-architecture-blueprint/'
 ShowToc: true
-TocOpen: false
 params:
   math: true
 ---

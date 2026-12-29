@@ -177,6 +177,7 @@ params:
   ShowBreadCrumbs: false
   ShowCodeCopyButtons: true
   ShowPostNavLinks: true
+  tocOpen: true
   ShowFooterNav: false
   relatedMax: 5
   cover:

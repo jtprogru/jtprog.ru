@@ -13,7 +13,7 @@ keywords:
   - метрики SRE
   - мультипродукт
 date: 2026-05-28T20:08:56+03:00
-lastmod: 2026-11-15T18:26:36+03:00
+lastmod: 2026-12-29T15:38:39+03:00
 draft: false
 tags:
   - SRE
@@ -31,7 +31,6 @@ type: post
 slug: 'reliability-is-a-conversation'
 canonicalURL: 'https://jtprog.ru/posts/reliability-is-a-conversation/'
 ShowToc: true
-TocOpen: false
 params:
   math: true
 ---

@@ -15,7 +15,7 @@ keywords:
   - пин по SHA
   - lock-файл
 date: 2026-10-12T16:24:00+03:00
-lastmod: 2026-10-12T16:24:00+03:00
+lastmod: 2026-12-29T15:38:39+03:00
 draft: false
 tags:
   - security
@@ -33,7 +33,6 @@ cover:
 type: post
 slug: 'iac-tooling-supply-chain'
 ShowToc: true
-TocOpen: false
 params:
   math: false
 ---

@@ -13,7 +13,7 @@ keywords:
   - HyperLogLog
   - Raft
 date: 2026-11-08T20:50:04+03:00
-lastmod: 2026-11-08T20:50:04+03:00
+lastmod: 2026-12-29T15:38:39+03:00
 draft: false
 tags:
   - SRE
@@ -32,7 +32,6 @@ slug: 'sre-data-structures'
 aliases:
   - 'sre-data-structures'
 ShowToc: true
-TocOpen: false
 params:
   math: true
 ---

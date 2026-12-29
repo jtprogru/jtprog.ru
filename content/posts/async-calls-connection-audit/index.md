@@ -15,7 +15,7 @@ keywords:
   - structured concurrency
   - golangci-lint bodyclose
 date: 2026-10-29T12:18:00+03:00
-lastmod: 2026-10-29T12:18:00+03:00
+lastmod: 2026-12-29T15:38:39+03:00
 draft: false
 tags:
   - SRE
@@ -33,7 +33,6 @@ cover:
 type: post
 slug: 'async-calls-connection-audit'
 ShowToc: true
-TocOpen: false
 params:
   math: false
 ---

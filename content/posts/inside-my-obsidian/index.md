@@ -3,7 +3,7 @@ title: 'Содержимое моей персональной базы знан
 description: "Как устроена моя персональная база знаний в Obsidian: структура папок, шаблоны, теги, жизненный цикл заметки, дневник и принципы — что записывать, а что нет."
 keywords: ["obsidian", "персональная база знаний", "PKB", "PARA", "ведение заметок", "second brain", "дневник", "zettelkasten", "knowledge management", "note-taking", "dataview", "templater"]
 date: 2026-05-08T14:52:21+03:00
-lastmod: 2026-05-08T14:52:21+03:00
+lastmod: 2026-12-29T15:38:39+03:00
 draft: false
 tags:
   - Obsidian
@@ -20,7 +20,6 @@ type: post
 slug: 'inside-my-obsidian'
 canonicalURL: 'https://habr.com/ru/articles/1033090/'
 ShowToc: true
-TocOpen: false
 params:
   math: true
 ---
