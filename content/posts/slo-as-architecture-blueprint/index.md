@@ -13,7 +13,7 @@ keywords:
   - архитектура
   - маркетплейс
 date: 2026-05-10T20:57:37+03:00
-lastmod: 2026-12-29T15:38:39+03:00
+lastmod: 2026-12-30T19:32:35+03:00
 draft: false
 tags:
   - SRE
@@ -766,4 +766,4 @@ SLO — это формат, в котором все четверо могут 
 
 Чертёж — это половина дела. Как именно выглядит тот самый диалог с бизнесом, без которого SLO остаётся картинкой на дашборде, я разбираю в продолжении: [«Надёжность строится в диалоге с бизнесом»](/posts/reliability-is-a-conversation/).
 
-А если нужен не разбор одного кейса, а список того, что вокруг SLO вообще надо уметь и на каком уровне, — я собираю его в карте компетенций: [SLO Engineering](https://jtprogru.github.io/The-Way-of-SRE/engineering/slo-engineering/) про инженерную часть и [Composite SLO Methodology](https://jtprogru.github.io/The-Way-of-SRE/engineering/composite-slo-methodology/) — про то самое произведение SLO зависимостей из второго пункта выше.
+А если нужен не разбор одного кейса, а список того, что вокруг SLO вообще надо уметь и на каком уровне, — я собираю его в карте компетенций: [SLO Engineering](https://sre.jtprog.ru/engineering/slo-engineering/) про инженерную часть и [Composite SLO Methodology](https://sre.jtprog.ru/engineering/composite-slo-methodology/) — про то самое произведение SLO зависимостей из второго пункта выше.

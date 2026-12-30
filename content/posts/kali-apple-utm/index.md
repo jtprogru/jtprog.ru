@@ -23,7 +23,7 @@ keywords:
   - инструкция UTM
   - виртуализация на Mac
 date: 2025-12-18T06:20:34+03:00
-lastmod: 2026-08-22T12:00:00+03:00
+lastmod: 2026-12-30T19:32:35+03:00
 tags:
   - DevOps
   - SRE
@@ -197,4 +197,4 @@ UTM — это отличная демонстрация того, как open-s
 
 Так что если у тебя есть Mac на Apple Silicon и нужна виртуалка с Linux — смело пробуй UTM — это работает, и это open-source.
 
-Только держи в голове, что виртуалка с Kali — это инструмент, а не практика. Чтобы находки превращались в починенные CVE, а не в PDF-отчёт, нужен процесс: обнаружение, триаж, починка, проверка. [Про него — лист про vulnerability management](https://jtprogru.github.io/The-Way-of-SRE/practices/vulnerability-management/).
+Только держи в голове, что виртуалка с Kali — это инструмент, а не практика. Чтобы находки превращались в починенные CVE, а не в PDF-отчёт, нужен процесс: обнаружение, триаж, починка, проверка. [Про него — лист про vulnerability management](https://sre.jtprog.ru/practices/vulnerability-management/).

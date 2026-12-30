@@ -13,7 +13,7 @@ keywords:
   - метрики SRE
   - мультипродукт
 date: 2026-05-28T20:08:56+03:00
-lastmod: 2026-12-29T15:38:39+03:00
+lastmod: 2026-12-30T19:32:35+03:00
 draft: false
 tags:
   - SRE
@@ -404,6 +404,6 @@ flowchart LR
 
 Надёжность не «достигается». Она каждый квартал заново строится в диалоге — и проигрывается ровно там, где этот диалог замолчал.
 
-Формальную рамку вокруг того же самого — как выглядит регулярный ритуал ревью бюджета, кто в нём сидит и на каком языке разговаривает с не-инженерами — я разложил в карте компетенций: [SLO / Budget Review](https://jtprogru.github.io/The-Way-of-SRE/culture/slo-budget-review/) и [Stakeholder Management](https://jtprogru.github.io/The-Way-of-SRE/culture/stakeholder-management/).
+Формальную рамку вокруг того же самого — как выглядит регулярный ритуал ревью бюджета, кто в нём сидит и на каком языке разговаривает с не-инженерами — я разложил в карте компетенций: [SLO / Budget Review](https://sre.jtprog.ru/culture/slo-budget-review/) и [Stakeholder Management](https://sre.jtprog.ru/culture/stakeholder-management/).
 
 Спасибо, что дочитал до конца. Это продолжение цикла, начатого статьёй [«SLO как чертёж архитектуры»](/posts/slo-as-architecture-blueprint/). Если у тебя есть свой опыт диалога с бизнесом о надёжности — особенно истории, как error budget policy реально остановила релиз или как менялись метрики команды с ростом числа продуктов, — буду рад услышать.

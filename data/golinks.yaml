@@ -32,6 +32,6 @@
 
 - slug: tws
   title: "Переход в The Way of SRE"
-  target: "https://jtprogru.github.io/The-Way-of-SRE/"
+  target: "https://sre.jtprog.ru/"
   goal: "go_tws"
   label: "The Way of SRE"

@@ -5,7 +5,7 @@ keywords:
   - "Проект Феникс"
   - DevOps
 date: 2025-09-01T21:51:59+03:00
-lastmod: 2026-08-22T12:00:00+03:00
+lastmod: 2026-12-30T19:32:35+03:00
 tags:
   - Знания
   - DevOps
@@ -138,4 +138,4 @@ slug: 'project-phoenix'
 
 Ну и да, пусть самой важной идеей будет то, что "*DevOps – это про коммуникацию*", потому что без нормальной коммуникации "словами через рот" ничего не удастся построить. Что я вообще думаю про это слово — в [«Что ты такое – DevOps?»](/posts/wat-devops/), а как книжные принципы выглядят на практике дежурства — в [заметках про починку прода](/posts/sre-recipes-summary/).
 
-Три идеи книги, у которых в карте компетенций есть свои листы: [учёт toil](https://jtprogru.github.io/The-Way-of-SRE/engineering/toil-tracking/) вместо «мы все очень заняты», [дисциплина изменений](https://jtprogru.github.io/The-Way-of-SRE/practices/change-governance/) вместо CAB-театра и [дизайн команд](https://jtprogru.github.io/The-Way-of-SRE/culture/team-topologies/) вместо очередного реорга.
+Три идеи книги, у которых в карте компетенций есть свои листы: [учёт toil](https://sre.jtprog.ru/engineering/toil-tracking/) вместо «мы все очень заняты», [дисциплина изменений](https://sre.jtprog.ru/practices/change-governance/) вместо CAB-театра и [дизайн команд](https://sre.jtprog.ru/culture/team-topologies/) вместо очередного реорга.
