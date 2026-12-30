@@ -158,6 +158,7 @@ module:
       target: archetypes
 # === Параметры темы Mishka ===
 params:
+  ShowArchiveYearCount: true
   env: production
   author: "jtprogru"
   # Настоящее имя для структурированных данных: в JSON-LD ник без имени и без
