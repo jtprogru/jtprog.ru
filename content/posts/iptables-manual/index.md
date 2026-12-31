@@ -3,7 +3,7 @@ title: 'Шпаргалка по iptables'
 description: "Подробная шпаргалка по iptables: основные команды, примеры настройки, удаление и добавление правил, сохранение и восстановление конфигурации файрвола."
 keywords: ["iptables linux", "настройка файрвола", "iptables команды", "пример iptables", "iptables правила", "linux firewall", "iptables howto", "iptables flush", "iptables restore", "nftables", "iptables-nft", "iptables-translate"]
 date: "2015-03-30T16:48:37+03:00"
-lastmod: "2026-08-06T12:00:00+03:00"
+lastmod: "2026-12-31T16:40:10+03:00"
 tags:
   - firewall
   - man
@@ -22,7 +22,7 @@ slug: iptables-manual
 
 > 🔄 **Обновлено 2026-05-15**: команды ниже по-прежнему работают на современных дистрибутивах, но фактически выполняются через wrapper `iptables-nft` поверх ядра-`nftables`. Старый бэкенд (`iptables-legacy`) тоже жив, но это про совместимость, а не про новые установки. Если ты начинаешь с нуля — смотри сразу нативный синтаксис `nft`, краткая таблица соответствий в конце поста: [iptables → nftables](#iptables--nftables-таблица-соответствий).
 
-## Узнать статус
+## Как посмотреть правила iptables и счётчики пакетов {#узнать-статус}
 
 ```bash
 iptables -L -n -v
