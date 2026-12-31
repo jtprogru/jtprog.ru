@@ -1,0 +1,39 @@
+---
+name: Validate pull request
+'on': pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  check-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site and theme
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify pinned theme revision
+        run: test "$(git -C themes/mishka rev-parse HEAD)" = "$(git rev-parse HEAD:themes/mishka)"
+
+      - name: Install build tools
+        uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5
+        with:
+          version: '2026.11.7'
+
+      - name: Verify pre-rendered diagrams and formulas
+        run: make mermaid-check math-check
+
+      - name: Install rsvg-convert for cover rasterization
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+
+      - name: Build site
+        run: make build-prod robots
+
+      - name: Validate built site
+        run: python3 scripts/check-site.py public
