@@ -202,8 +202,7 @@ params:
   twitter_cards: true
   # Публичный @username канала. Уходит в <meta property="te:channel">, откуда
   # его читает Instant View-шаблон и рисует кнопку подписки под статьёй.
-  # Нужен именно публичный handle: в socialIcons лежит приватная инвайт-ссылка
-  # на чат, из неё Telegram канал не вычислит. Без "@" — партиал добавит сам.
+  # Иконка Telegram ведёт в чат, поэтому канал указываем отдельно, без «@».
   telegramChannel: "jtprogru_channel"
   PWA:
     enabled: false
@@ -271,7 +270,7 @@ params:
   # --- Social icons ---
   socialIcons:
     - name: telegram
-      url: "https://t.me/+I_g6TaDqO7g1ZTUy"
+      url: "/go/chat/?src=social"
     - name: sponsr
       url: "https://sponsr.ru/jtprogru_channel/"
     - name: github
