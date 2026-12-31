@@ -8,6 +8,7 @@ name: CI
 
 permissions:
   contents: read
+  actions: read # метаданные предыдущей успешной сборки main
 
 jobs:
   deploy-website:
@@ -69,7 +70,7 @@ jobs:
         run: make robots
 
       - name: Validate built site
-        run: python3 scripts/check-site.py public
+        run: python3 scripts/check-site.py public --indexnow "$RUNNER_TEMP/metadata.json"
 
       - name: Deploy to VPS
         env:
@@ -92,10 +93,33 @@ jobs:
           fi
           make deploy
 
+      - name: Save deployed metadata for IndexNow
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: indexnow-metadata
+          path: ${{ runner.temp }}/metadata.json
+          if-no-files-found: error
+          overwrite: true
+
       - name: Ping Yandex Webmaster sitemap
         if: ${{ success() }}
         run: curl -s
           "https://webmaster.yandex.ru/ping?sitemap=https://jtprog.ru/sitemap.xml"
+
+      - name: Get previous successful deployment for IndexNow
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if read -r run sha < <(gh run list -w main.yaml -b main -s success -L 1 \
+              --json databaseId,headSha --jq '.[0] | select(. != null) | [.databaseId, .headSha] | @tsv'); then
+            echo "sha=$sha" >> "$GITHUB_OUTPUT"
+            if gh run download "$run" -n indexnow-metadata -D "$RUNNER_TEMP/previous"; then
+              mv "$RUNNER_TEMP/previous/metadata.json" "$RUNNER_TEMP/previous.json"
+              exit 0
+            fi
+          fi
+          echo '::warning::IndexNow: no previous metadata, using content changes only'
 
       # Уведомляет участников IndexNow (Bing, Yandex, Seznam, Naver…) о реально
       # изменившихся страницах. Google в IndexNow не входит. Ключ публичный,
@@ -105,9 +129,9 @@ jobs:
         if: ${{ success() }}
         env:
           INDEXNOW_KEY: f5059cf9a4a60e4b769ca074324beb1b
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ steps.previous.outputs.sha || github.event.before }}
           AFTER: ${{ github.sha }}
-        run: bash scripts/indexnow.sh
+        run: bash scripts/indexnow.sh "$RUNNER_TEMP/metadata.json" "$RUNNER_TEMP/previous.json"
 
       - name: Submit changed pages to IndexNow
         if: ${{ success() && steps.indexnow-urls.outputs.count != '0' && steps.indexnow-urls.outputs.count != '' }}

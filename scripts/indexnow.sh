@@ -18,7 +18,10 @@
 #                                     закрыты noindex и в индексе им не место
 #      slug читается из YAML-frontmatter (90/143 поста его переопределяют);
 #      схема сверена с `hugo list all` на всех страницах сайта.
-#   4. Пишет уникальный список в файл и публикует через $GITHUB_OUTPUT
+#   4. В CI получает текущий и предыдущий JSON от check-site.py. Добавляет
+#      новые URL и изменения title/description, оставляет только URL текущей карты.
+#      Без аргументов сохраняет локальный режим по git diff.
+#   5. Пишет уникальный список в файл и публикует через $GITHUB_OUTPUT
 #      переменные `count` и `urls-file` — следующий шаг отдаёт файл в action.
 set -euo pipefail
 
@@ -103,6 +106,26 @@ git diff --name-only "$BEFORE" "$AFTER" -- content/ | while IFS= read -r f; do
   fi
 done | sort -u > "$urls_file"
 
+if [ "$#" -gt 0 ]; then
+  python3 - "$urls_file" "$@" <<'PY'
+import json
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+
+output, current, previous = map(Path, sys.argv[1:])
+metadata = json.loads(current.read_text(encoding='utf-8'))
+# При первом запуске нет базы для сравнения. Не отправляем всю карту.
+before = json.loads(previous.read_text(encoding='utf-8')) if previous.is_file() else metadata
+if not isinstance(before, dict) or not before:
+    sys.exit('IndexNow: invalid previous metadata')
+content = {unquote(url) for url in output.read_text(encoding='utf-8').splitlines()}
+changed = [url for url, fields in metadata.items()
+           if unquote(url) in content or before.get(url) != fields]
+output.write_text(''.join(url + '\n' for url in sorted(changed)), encoding='utf-8')
+PY
+fi
+
 count="$(wc -l < "$urls_file" | tr -d '[:space:]')"
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
   printf 'count=%s\n' "$count" >> "$GITHUB_OUTPUT"
@@ -110,7 +133,7 @@ if [ -n "${GITHUB_OUTPUT:-}" ]; then
 fi
 
 if [ "$count" -eq 0 ]; then
-  echo "IndexNow: no changed pages in content/, nothing to submit"
+  echo "IndexNow: no changed URLs, nothing to submit"
   exit 0
 fi
 

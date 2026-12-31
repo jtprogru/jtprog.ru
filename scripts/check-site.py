@@ -1,4 +1,5 @@
 """Run after make build-prod robots: python3 scripts/check-site.py public"""
+import argparse
 import json
 import sys
 from collections import defaultdict
@@ -7,9 +8,13 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
-if len(sys.argv) != 2 or not Path(sys.argv[1]).is_dir():
-    sys.exit('Usage: python3 scripts/check-site.py <build-directory>')
-root = Path(sys.argv[1])
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('root', type=Path)
+parser.add_argument('--indexnow', type=Path, help='Write validated sitemap metadata as JSON')
+args = parser.parse_args()
+root = args.root
+if not root.is_dir():
+    parser.error(f'Not a build directory: {root}')
 base = 'https://jtprog.ru'
 errors = []
 
@@ -62,6 +67,7 @@ locs = read_index('sitemap.xml', ET.fromstring).findall('./{*}url/{*}loc')
 if not locs:
     errors.append('empty sitemap')
 seen = defaultdict(list)
+metadata = {}
 for loc in locs:
     url = (loc.text or '').strip()
     path = unquote(urlsplit(url).path)
@@ -73,8 +79,10 @@ for loc in locs:
         errors.append('noindex in sitemap: ' + path)
     if unquote(page.canonical) != unquote(url):
         errors.append('canonical mismatch: ' + path + ' -> ' + page.canonical)
+    metadata[url] = {}
     for key, text in [('title', page.title), ('description', page.meta.get('description', ''))]:
-        value = ' '.join(text.split()).casefold()
+        metadata[url][key] = ' '.join(text.split())
+        value = metadata[url][key].casefold()
         if not value:
             errors.append('missing ' + key + ': ' + path)
         if path.startswith(('/categories/', '/tags/')):
@@ -102,4 +110,6 @@ if not isinstance(search, list) or not search:
     errors.append('invalid or empty search index')
 if errors:
     sys.exit('\n'.join(sorted(errors)))
+if args.indexnow:
+    args.indexnow.write_text(json.dumps(metadata, ensure_ascii=False), encoding='utf-8')
 print(f'OK: {len(pages)} HTML files, {len(locs)} sitemap URLs')

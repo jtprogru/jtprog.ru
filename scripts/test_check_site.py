@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 import unittest
@@ -10,9 +11,11 @@ class CheckSiteTest(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
 
-            def check():
+            metadata = root / 'metadata.json'
+
+            def check(*args):
                 return subprocess.run(
-                    [sys.executable, Path(__file__).with_name('check-site.py'), root],
+                    [sys.executable, Path(__file__).with_name('check-site.py'), root, *args],
                     capture_output=True, text=True,
                 )
 
@@ -29,6 +32,16 @@ class CheckSiteTest(unittest.TestCase):
             (root / 'index.html').write_text(page, encoding='utf-8')
             result = check()
             self.assertEqual(result.returncode, 0, result.stderr)
+
+            result = check('--indexnow', metadata)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(metadata.read_text()), {
+                'https://jtprog.ru/': {'title': 'Article', 'description': 'Test'},
+            })
+            metadata.unlink()
+            (root / 'index.html').write_text(page.replace('jtprog.ru', 'example.org'), encoding='utf-8')
+            self.assertNotEqual(check('--indexnow', metadata).returncode, 0)
+            self.assertFalse(metadata.exists())
 
             (root / 'index.html').write_text(page + '<a href="#missing">Broken</a>', encoding='utf-8')
             result = check()
