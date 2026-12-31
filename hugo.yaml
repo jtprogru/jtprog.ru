@@ -253,7 +253,7 @@ params:
     title: "Мишка на сервере"
     subtitle: |
       Привет, `%username%`! Меня зовут Михаил aka `jtprogru` — и это блог про SRE, DevOps и системное администрирование.
-      Подписывайся на [telegram-канал](https://t.me/+gLeURJwFz5Q4NTA6), заходи в [telegram-чат](https://t.me/+I_g6TaDqO7g1ZTUy),
+      Подписывайся на [telegram-канал](/go/tg/?src=home), заходи в [telegram-чат](https://t.me/+I_g6TaDqO7g1ZTUy),
       а если хочется закрытой части — она на [Sponsr](https://sponsr.ru/jtprogru_channel/).
     imageUrl: "/avatar.png"
     imageTitle: "jtprogru"
