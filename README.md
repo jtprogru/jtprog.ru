@@ -111,6 +111,10 @@ mise run new-page <slug>
 
 При каждом push в `main` workflow `CI` собирает сайт и проверяет `public/`. Если проверка прошла, `rsync` отправляет файлы на VPS. Затем CI пингует Яндекс Вебмастер и отправляет изменённые URL в IndexNow. Итог приходит в Telegram. Для pull request запускается только проверка, без публикации.
 
+При обновлении темы может измениться заголовок архива, хотя в `content/` нет ни одной правки. Поэтому после деплоя CI сохраняет в GitHub Actions артефакт `indexnow-metadata`: URL из проверенной карты сайта, их `title` и `description`. Для IndexNow он сравнивает эти данные с предыдущей успешной сборкой `main` и добавляет к изменениям из `content/` новые страницы и страницы с изменившимися метаданными. В отправку попадают только адреса из текущей карты, каждый один раз.
+
+Если предыдущего артефакта нет, например при первом запуске или после истечения срока хранения, CI использует только изменения в `content/`. При пустом списке или неудачном деплое отправки нет.
+
 Если автоматический запуск не сработал, выбери `main` в [Run workflow](https://github.com/jtprogru/jtprog.ru/actions/workflows/main.yaml) или запусти из CLI:
 
 ```sh
@@ -132,7 +136,7 @@ gh workflow run CI --ref main
 | `math-prerender.mjs` | Оффлайн-рендер LaTeX-формул (`$$..$$`, `\[..\]`, `\(..\)`) в PNG → `assets/math/<sha256>.png`. На сайте формулы по-прежнему рисует KaTeX в браузере, растр нужен парсерам без JS — прежде всего Telegram Instant View. Render hook `render-passthrough.html` кладёт URL картинки в `data-png`. Запускается через `make math-render`, наличие двойников проверяет `make math-check` в CI. Требует `npm ci` (puppeteer + katex). |
 | `typograf.py` | Standalone Python 3 клиент ArtLebedev Typograf (stdlib-only). Используется как модуль из `typografy_md.py` и как CLI. |
 | `typografy_md.py` | Прогон Typograf по Markdown с защитой кода, frontmatter, шорткодов, формул, ссылок и list-маркеров — типографируется только проза. |
-| `indexnow.sh` | Дельта-сабмит в IndexNow (Bing/Yandex/Seznam/Naver) после деплоя: маппит изменённые файлы под `content/` в канонические URL и шлёт уникальный список. Вызывается из CI; шаг неблокирующий. |
+| `indexnow.sh` | Готовит список URL для IndexNow. В CI получает текущий и предыдущий JSON от `check-site.py --indexnow`, без аргументов смотрит только на `git diff` по `content/`. Сами URL отправляет отдельный шаг CI. |
 | `indexnow-full.sh` | Разовый сабмит **всех** URL сайта (источник — `sitemap.xml` с разворачиванием sitemap-index). Уместен после миграции домена или массового рефактора permalinks; в CI не дёргать. |
 
 ### Разовые finalize'ы (исторические)
