@@ -109,15 +109,15 @@ mise run new-page <slug>
 
 ## Деплой
 
-Любой push в `main` автоматически вызывает workflow `CI`: Hugo билд → `rsync` на VPS → ping Yandex Webmaster → нотификация в Telegram.
+При каждом push в `main` workflow `CI` собирает сайт и проверяет `public/`. Если проверка прошла, `rsync` отправляет файлы на VPS. Затем CI пингует Яндекс Вебмастер и отправляет изменённые URL в IndexNow. Итог приходит в Telegram. Для pull request запускается только проверка, без публикации.
 
-Если push не сработал (бывает при outage GitHub Actions) — перезапустить вручную:
+Если автоматический запуск не сработал, выбери `main` в [Run workflow](https://github.com/jtprogru/jtprog.ru/actions/workflows/main.yaml) или запусти из CLI:
 
 ```sh
-gh workflow run CI               # из CLI
-# или открыть https://github.com/jtprogru/jtprog.ru/actions/workflows/main.yaml
-# и нажать «Run workflow»
+gh workflow run CI --ref main
 ```
+
+Текущая версия `CI` разрешает деплой только из `main`. Не запускай старые ветки и теги вручную: GitHub возьмёт workflow из выбранной ревизии, а в ней этой проверки может ещё не быть.
 
 ## Скрипты
 

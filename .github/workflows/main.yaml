@@ -8,8 +8,14 @@ name: CI
 
 jobs:
   deploy-website:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      # В выражениях GitHub Actions строки сравниваются без учёта регистра.
+      - name: Verify exact branch name
+        id: trusted-ref
+        run: test "$GITHUB_REF" = refs/heads/main
+
       - name: Do a git checkout including submodules
         uses: actions/checkout@master
         with:
@@ -110,7 +116,7 @@ jobs:
           fail-on: never
 
       - name: Telegram Notify
-        if: always()
+        if: always() && steps.trusted-ref.outcome == 'success'
         uses: jtprogru/notiflow@v1.6.1
         with:
           bot_token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
