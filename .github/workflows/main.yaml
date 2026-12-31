@@ -6,6 +6,9 @@ name: CI
       - "main"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   deploy-website:
     if: github.ref == 'refs/heads/main'
@@ -17,10 +20,11 @@ jobs:
         run: test "$GITHUB_REF" = refs/heads/main
 
       - name: Do a git checkout including submodules
-        uses: actions/checkout@master
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
           fetch-depth: 0 # нужна история коммитов для git diff в IndexNow-шаге
+          persist-credentials: false
 
       # Те же версии Hugo, Node и Python, что и локально, из mise.toml.
       # Команды сборки остаются в Makefile.
@@ -117,7 +121,7 @@ jobs:
 
       - name: Telegram Notify
         if: always() && steps.trusted-ref.outcome == 'success'
-        uses: jtprogru/notiflow@v1.6.1
+        uses: jtprogru/notiflow@3dd643071e3c951142bfb356712596b11465c70d # v1.6.1
         with:
           bot_token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           chat_id:   ${{ secrets.TELEGRAM_USER_ID }}
