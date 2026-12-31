@@ -58,6 +58,9 @@ jobs:
       - name: Copy robots.txt into the built site
         run: make robots
 
+      - name: Validate built site
+        run: python3 scripts/check-site.py public
+
       - name: Deploy to VPS
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
