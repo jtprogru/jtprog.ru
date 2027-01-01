@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1050" height="480" viewBox="0 0 1050 480" role="img" aria-labelledby="title desc">
+  <title id="title">Ansible: как разложить по хостам файлы из архива с релизом</title>
+  <desc id="desc">Маршруты из release.zip расходятся в точке group_vars: upgrade.sql идёт к мигратору, а app.conf — на оба веб-сервера.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#24273a"/><stop offset="1" stop-color="#1e2030"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" x="9" y="8">
+      <circle cx="12" cy="12" r="1" fill="#494d64"/>
+    </pattern>
+    <g id="server">
+      <rect width="164" height="44" rx="8" fill="#363a4f" stroke="#a5adcb" stroke-width="2"/>
+      <circle cx="19" cy="22" r="5" fill="#cad3f5"/>
+      <path d="M123 15V29M131 15V29M139 15V29M147 15V29" stroke="#a5adcb" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1050" height="480" fill="url(#bg)"/>
+  <rect y="112" width="1050" height="300" fill="url(#grid)" opacity=".55"/>
+  <g text-anchor="middle" font-family="'IBM Plex Sans', Arial, 'Liberation Sans', sans-serif">
+    <text x="525" y="58" font-size="24" font-weight="700" fill="#cad3f5">Ansible: как разложить по хостам файлы из архива с релизом</text>
+    <text x="525" y="90" font-size="17" fill="#a5adcb">Мигратору — SQL, веб-серверам — конфиги. Скрипт отката остаётся в архиве.</text>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#a5adcb" stroke-width="4">
+      <path d="M320 260H411M492 240H510Q520 240 520 230V196Q520 186 530 186H686M492 280H510Q520 280 520 290V324Q520 334 530 334H656"/>
+      <path d="M656 334V315Q656 307 664 307H686M656 334V353Q656 361 664 361H686"/>
+      <path d="M676 176L686 186L676 196M676 297L686 307L676 317M676 351L686 361L676 371"/>
+    </g>
+    <path d="M188 170H278L320 212V340Q320 350 310 350H188Q178 350 178 340V180Q178 170 188 170Z" fill="#363a4f" stroke="#a5adcb" stroke-width="2.5"/>
+    <path d="M278 170V204Q278 212 286 212H320Z" fill="#494d64" stroke="#a5adcb" stroke-width="2.5"/>
+    <path d="M249 172V252" stroke="#24273a" stroke-width="23" stroke-linecap="butt"/>
+    <path d="M244 175V244M254 182V244" stroke="#cad3f5" stroke-width="10" stroke-dasharray="7 7" stroke-linecap="butt"/>
+    <rect x="235" y="240" width="28" height="17" rx="5" fill="#a5adcb"/>
+    <path d="M242 251H256L261 280Q261 284 257 284H241Q237 284 237 280Z" fill="#24273a" stroke="#cad3f5" stroke-width="3"/>
+    <path d="M246 275H252" stroke="#a5adcb" stroke-width="3"/>
+    <rect x="405" y="215" width="90" height="90" rx="12" fill="#0b7285" stroke="#7dc4e4" stroke-width="3"/>
+    <rect x="411" y="221" width="78" height="78" rx="8" fill="#24273a"/>
+    <g stroke="#7dc4e4" stroke-width="5">
+      <path d="M427 260H436C455 260 445 240 466 240M436 260C455 260 445 280 466 280"/>
+      <circle cx="427" cy="260" r="5" fill="#24273a"/>
+      <path d="M464 232L472 240L464 248M464 272L472 280L464 288"/>
+    </g>
+  </g>
+  <use xlink:href="#server" x="706" y="164"/>
+  <use xlink:href="#server" x="706" y="285"/><use xlink:href="#server" x="706" y="339"/>
+  <g font-family="'Iosevka', 'Iosevka Nerd Font', Menlo, monospace" text-anchor="middle" fill="#cad3f5">
+    <text x="249" y="321" font-size="18" font-weight="700">release.zip</text>
+    <text x="450" y="335" font-size="19" font-weight="700" fill="#7dc4e4">group_vars</text>
+    <g font-size="19">
+      <text x="599" y="170">upgrade.sql</text><text x="590" y="318">app.conf</text>
+      <text x="778" y="192">migrator</text><text x="778" y="313">web01</text><text x="778" y="367">web02</text>
+    </g>
+    <text x="525" y="458" font-size="14" fill="#a5adcb">Мишка на сервере · jtprog.ru</text>
+  </g>
+</svg>

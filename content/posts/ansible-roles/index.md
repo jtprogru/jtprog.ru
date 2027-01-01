@@ -3,7 +3,7 @@ title: 'Ansible Roles'
 description: "Подробное руководство по Ansible Roles: структура ролей, best practices, примеры, тестирование с molecule, хранение и публикация ролей, ответы на частые вопросы."
 keywords: ["ansible roles", "ansible best practices", "структура ansible роли", "ansible-galaxy", "molecule тестирование", "ansible playbook", "devops", "ansible lint", "ansible tutorial", "ansible role dependencies"]
 date: 2022-09-05T10:15:00+03:00
-lastmod: 2026-12-30T19:32:35+03:00
+lastmod: 2027-01-01T16:23:15+03:00
 tags:
   - Ansible
   - basics
@@ -396,7 +396,11 @@ dependencies: []
 
 ## Итоги
 
-В целом роли в Ansible не так уж и сложно. Некоторые вопросы я не стал включать, потому что они тянули на отдельную статью и более глубокое разбирательство. Я их точно не потеряю, потому что вынес в отдельный issue.
+В целом роли в Ansible не так уж и сложно. Некоторые вопросы я не стал включать, потому что они тянули на отдельную статью и более глубокое разбирательство. Я их точно не потеряю, потому что вынес в [отдельный issue](https://github.com/jtprogru/jtprog.ru/issues/13).
+
+[Как прошить несколько плат, если `.config` один на всех?](/posts/ansible-firmware/) На этом примере хорошо видно, почему хендлер после цикла срабатывает слишком поздно.
+
+[Как разложить файлы из одного архива по разным хостам?](/posts/ansible-release-archive/) Тут пригодились `group_vars`, два play и ровно один `when`.
 
 Посмотреть мои кривенькие и простенькие роли можно на странице [Github](https://github.com/jtprogru?tab=repositories&q=ansible-role&type=&language=&sort=). Там все далеко от идеала, что дает тебе шанс проверить себя и сделать лучше.
 
